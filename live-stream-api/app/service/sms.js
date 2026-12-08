@@ -4,8 +4,8 @@ const SMSClient = require('@alicloud/sms-sdk');
 const await = require('await-stream-ready/lib/await');
 
 const config = {
-  AccessKeyId: 'LTAI4FpzLFy8uA2PWAXH8cwQ', // 访问密钥编号
-  AccessKeySecret: 'XLTomRADcglUJ5IgRrHxWKJMjPqg8b', // 密钥
+  AccessKeyId: process.env.SMS_ACCESS_KEY_ID || '', // 访问密钥编号
+  AccessKeySecret: process.env.SMS_ACCESS_KEY_SECRET || '', // 密钥
 };
 
 // 签名模板
