@@ -55,9 +55,9 @@ module.exports = appInfo => {
 
   config.sequelize = {
     dialect: 'mysql',
-    host: '127.0.0.1',
-    username: 'root',
-    password: 'root',
+    host: process.env.DB_HOST || '127.0.0.1',
+    username: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || '',
     port: 3306,
     database: 'live_stream',
     // 中国时区
@@ -85,12 +85,12 @@ module.exports = appInfo => {
 
 
   config.crypto = {
-    secret: 'qhdgw@45ncashdaksh2!#@3nxjdas*_672',
+    secret: process.env.CRYPTO_SECRET || 'change-me',
   };
 
 
   config.jwt = {
-    secret: 'qhdgw@45ncashdaksh2!#@3nxjdas*_672',
+    secret: process.env.JWT_SECRET || 'change-me',
   };
 
 
@@ -98,8 +98,8 @@ module.exports = appInfo => {
   config.redis = {
     client: {
       port: 6379, // Redis port
-      host: '127.0.0.1', // Redis host
-      password: '',
+      host: process.env.REDIS_HOST || '127.0.0.1', // Redis host
+      password: process.env.REDIS_PASSWORD || '',
       db: 2,
     },
   };
@@ -120,7 +120,7 @@ module.exports = appInfo => {
     auth: {
       play: true,
       publish: true,
-      secret: 'nodemedia2017privatekey',
+      secret: process.env.MEDIA_SERVER_SECRET || 'change-me',
     },
   };
   var nms = new NodeMediaServer(config.mediaServer)
@@ -138,7 +138,7 @@ module.exports = appInfo => {
       },
     },
     redis:{
-      host:'127.0.0.1',
+      host:process.env.REDIS_HOST || '127.0.0.1',
       port:6379,
       db:0,
     }
@@ -153,7 +153,7 @@ module.exports = appInfo => {
   //session配置
   config.session = {
     renew: true,
-    key: 'EGG_SESS',
+    key: process.env.SESSION_KEY || 'live_session',
     maxAge: 24 * 3600 * 1000 * 30, // 1 天
     httpOnly: true,
     encrypt: true,

@@ -38,6 +38,15 @@ npx sequelize db:migrate      # create the tables
 npm run dev                   # http://localhost:7001
 ```
 
-Set the MySQL, Redis, OSS / SMS / payment settings in `config/config.default.js` first.
+Connection settings and secrets are read from environment variables (see `config/config.default.js`):
+
+| Variable | Used by | Default |
+|---|---|---|
+| `DB_HOST`, `DB_USER`, `DB_PASSWORD` | both APIs | `127.0.0.1`, `root`, empty |
+| `REDIS_HOST`, `REDIS_PASSWORD` | both APIs | `127.0.0.1`, empty |
+| `JWT_SECRET`, `CRYPTO_SECRET` | both APIs | `change-me` (set your own) |
+| `OSS_ACCESS_KEY_ID`, `OSS_ACCESS_KEY_SECRET`, `OSS_BUCKET`, `OSS_ENDPOINT` | cloud drive | empty |
+| `MEDIA_SERVER_SECRET`, `SESSION_KEY` | live streaming | `change-me`, `live_session` |
+| `SMS_ACCESS_KEY_ID`, `SMS_ACCESS_KEY_SECRET` | live streaming (Aliyun SMS) | empty |
 
 App projects (`netDisk/`, `live-stream/`): open in **HBuilderX** and run to a browser or simulator.

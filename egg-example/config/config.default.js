@@ -39,9 +39,9 @@ module.exports = appInfo => {
 
   config.sequelize = {
     dialect: 'mysql',
-    host: '127.0.0.1',
-    username: "root",
-    password: 'root',
+    host: process.env.DB_HOST || '127.0.0.1',
+    username: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || '',
     port: 3306,
     database: 'test_egg',
     // 中国时区
@@ -67,21 +67,21 @@ module.exports = appInfo => {
   };
 
   config.crypto = {
-    secret: 'qhdgw@45ncashdaksh2!#@3nxjdas*_672'
+    secret: process.env.CRYPTO_SECRET || 'change-me'
   };
 
   // redis存储
   config.redis = {
     client: {
       port: 6379, // Redis port
-      host: '127.0.0.1', // Redis host
-      password: '',
+      host: process.env.REDIS_HOST || '127.0.0.1', // Redis host
+      password: process.env.REDIS_PASSWORD || '',
       db: 1,
     },
   };
 
   config.jwt = {
-    secret: 'qhdgw@45ncashdaksh2!#@3nxjdas*_672',
+    secret: process.env.JWT_SECRET || 'change-me',
   };
 
   config.auth = {
@@ -91,10 +91,10 @@ module.exports = appInfo => {
   // oss配置
   config.oss = {
     client: {
-      accessKeyId: 'LTAI4FfRRtnpAC84xMh1pTfT',
-      accessKeySecret: 'vh28qKMfqs1v1E2ecofUAnn0sr8svx',
-      bucket: 'niit-yzh',
-      endpoint: 'oss-cn-shanghai.aliyuncs.com',
+      accessKeyId: process.env.OSS_ACCESS_KEY_ID || '',
+      accessKeySecret: process.env.OSS_ACCESS_KEY_SECRET || '',
+      bucket: process.env.OSS_BUCKET || '',
+      endpoint: process.env.OSS_ENDPOINT || '',
       timeout: '60s',
     },
   };
